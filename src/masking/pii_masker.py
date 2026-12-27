@@ -1,6 +1,6 @@
 """
-HIPAA-compliant PII masking for healthcare data.
-Implements HIPAA Safe Harbor de-identification (45 CFR §164.514(b)).
+Field masking examples for synthetic healthcare data.
+This does not establish Safe Harbor de-identification.
 
 Safe Harbor requires removing 18 identifiers:
   Names, geographic data, dates, phone numbers, fax numbers,
@@ -64,7 +64,7 @@ def redact(value: str, placeholder: str = "[REDACTED]") -> str:
 def generalize_zip(zip_code: str) -> str:
     """
     HIPAA Safe Harbor: ZIP codes with fewer than 20,000 people must be suppressed.
-    Conservative approach: always return only first 3 digits.
+    Example only. Prefix population thresholds are not checked.
     """
     if not zip_code:
         return ""
@@ -107,7 +107,7 @@ def mask_email(email: str) -> str:
 
 class PatientRecordMasker:
     """
-    Applies HIPAA Safe Harbor masking to a patient record dict.
+    Applies configured field transformations to a patient record dict.
     Returns a new dict — never mutates the input.
     """
 
@@ -129,7 +129,7 @@ class PatientRecordMasker:
 
     def mask(self, record: dict) -> dict:
         """
-        Apply Safe Harbor masking to all PHI fields.
+        Mask known fields only.
         Non-PHI fields are passed through unchanged.
         Returns a new dict.
         """
