@@ -1,7 +1,7 @@
 """
-Airflow DAG: HIPAA-compliant healthcare data pipeline.
+Airflow DAG: healthcare data pipeline example.
 Orchestrates: FHIR ingestion → PII masking → S3 clean zone → dbt → Snowflake.
-Maintains 99.95% uptime with retries, SLA alerts, and dead-letter handling.
+Illustrates retries, SLA alerts and failure handling.
 """
 
 from datetime import datetime, timedelta
